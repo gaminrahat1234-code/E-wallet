@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ই-ওয়ালেট — প্লেয়ার ও অ্যাডমিন প্যানেল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #07090f;
+      --bg-panel: #0e1320;
+      --bg-card: #131a2b;
+      --bg-card-2: #192238;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --purple-1: #7c5cff;
+      --purple-2: #5b46e8;
+      --cyan-1: #22d3ee;
+      --cyan-2: #06b6d4;
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --green: #10b981;
+      --red: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: #05070c;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 450px;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, rgba(124, 92, 255, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.10), transparent 45%),
+                  radial-gradient(circle at top left, rgba(245, 158, 11, 0.08), transparent 40%),
+                  var(--bg-dark);
+      position: relative;
+      padding-bottom: 88px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Language Switch */
+    .lang-pill-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-switch.dark-mode {
+      background: var(--bg-card);
+      border-color: var(--border);
+    }
+
+    .lang-opt {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-opt.active {
+      background: #ffffff;
+      color: #4f46e5;
+    }
+
+    .lang-switch.dark-mode .lang-opt.active {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      color: #090d16;
+    }
+
+    /* Auth Card */
+    .auth-screen {
+      min-height: 100vh;
+      background: linear-gradient(155deg, #6e6bf8 0%, #8667f8 55%, #675cf2 100%);
+      padding: 24px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #5b52f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin-bottom: 4px;
+    }
+
+    .auth-sub-bn {
+      text-align: center;
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .auth-field {
+      margin-bottom: 13px;
+    }
+
+    .auth-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .auth-input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #111827;
+      background: #fff;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .auth-input:focus {
+      border-color: #635bff;
+      box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.14);
+    }
+
+    .auth-btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #6366f1, #7c5cff);
+      cursor: pointer;
+      margin-top: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .auth-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+      color: #4b5563;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .auth-switch button {
+      background: none;
+      border: none;
+      color: #5b52f5;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      margin-left: 4px;
+    }
+
+    /* Alert / Message Boxes */
+    .msg-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .msg-box.err {
+      display: block;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+
+    .auth-card .msg-box.err,
+    .wd-card .msg-box.err {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .msg-box.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .wd-card .msg-box.ok {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(10, 14, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .icon-sq {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .header-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--gold-2), var(--cyan-1), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-2), #8b5cf6);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      padding: 16px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dashboard Balance Card */
+    .balance-card {
+      background: linear-gradient(145deg, #172036 0%, #101626 70%, #1d1810 100%);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .balance-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .bal-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .bal-num {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--gold-2);
+      margin-top: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .plus-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      border: none;
+      color: #090d16;
+      font-size: 24px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .quick-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .ico-dep { background: linear-gradient(135deg, #a855f7, #7e22ce); }
+    .ico-wd { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .ico-gw { background: linear-gradient(135deg, #34d399, #059669); }
+    .ico-usr { background: linear-gradient(135deg, #fb923c, #ea580c); }
+    .ico-1x { background: linear-gradient(135deg, #38bdf8, #2563eb); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; }
+    .ico-ck { background: linear-gradient(135deg, #22d3ee, #1d4ed8); font-size: 11px; font-weight: 800; }
+    .ico-ref { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+    .quick-item span {
+      font-size: 11px;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    /* Stats 2x2 */
+    .stats-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-box small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-box strong {
+      font-size: 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .c-green { color: #10b981; }
+    .c-rose { color: #f43f5e; }
+    .c-purple { color: #a855f7; }
+    .c-cyan { color: #22d3ee; }
+
+    .sec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sec-row h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .link-cyan {
+      background: none;
+      border: none;
+      color: var(--cyan-1);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .tx-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .p-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .p-approved { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .p-rejected { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
+
+    /* Profile Card */
+    .profile-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .profile-big-av {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-2), #8b5cf6);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #090d16;
+      flex-shrink: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .b-active {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .b-silver {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-2);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .dark-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .d-group {
+      margin-bottom: 14px;
+    }
+
+    .d-label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .d-input, .d-select, .d-textarea {
+      width: 100%;
+      background: #0c1220;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .d-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .d-input:focus, .d-select:focus, .d-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-cyan {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      background: linear-gradient(90deg, var(--cyan-1), #0ea5e9);
+      color: #061018;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-red {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      background: #ef4444;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .back-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--cyan-1);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Deposit Cards */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .m-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .m-card.selected {
+      border-color: var(--gold-2);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.22);
+      background: #162238;
+    }
+
+    .m-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .m-bkash { background: #e2136e; }
+    .m-nagad { background: #f97316; }
+    .m-rocket { background: #8b5cf6; }
+
+    .amt-presets {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .preset-btn.active {
+      border-color: var(--gold-2);
+      color: var(--gold-2);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    /* Withdraw Card */
+    .wd-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 18px;
+      padding: 20px 16px;
+    }
+
+    .wd-bal-box {
+      background: #eef2ff;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+      font-weight: 700;
+    }
+
+    .wd-warn {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .wd-input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      color: #111827;
+      background: #fff;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    /* Notice & Info Cards */
+    .notice-amber {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #fde68a;
+    }
+
+    .notice-cyan {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e0f2fe;
+    }
+
+    .admin-tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .admin-tab-btn.active {
+      border-color: var(--gold-2);
+      color: var(--gold-2);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    /* Bottom Navigation */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 450px;
+      background: rgba(13, 18, 30, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 40;
+    }
+
+    .bottom-bar.show {
+      display: grid;
+    }
+
+    .b-nav {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 5px 4px;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .b-nav.active {
+      color: var(--gold-2);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .b-nav span.i {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- ১. রেজিস্ট্রেশন ও লগইন স্ক্রিন -->
+    <div id="authView" class="auth-screen">
+      <div class="lang-pill-wrap">
+        <div class="lang-switch">
+          <button type="button" class="lang-opt active" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-title" id="authCardTitle">Register</div>
+        <div class="auth-sub-bn" id="authCardSub" data-bn="নতুন অ্যাকাউন্ট তৈরি করুন" data-en="Create a new account">নতুন অ্যাকাউন্ট তৈরি করুন</div>
+        <div id="authMsg" class="msg-box"></div>
+
+        <!-- রেজিস্ট্রেশন ফর্ম -->
+        <div id="registerForm">
+          <div class="auth-field">
+            <label class="auth-label" data-bn="পূর্ণ নাম (Full Name)" data-en="Full Name">Full Name</label>
+            <input type="text" id="regName" class="auth-input" placeholder="Enter full name" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" data-bn="ইমেইল (Email)" data-en="Email">Email</label>
+            <input type="email" id="regEmail" class="auth-input" placeholder="Enter email" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" data-bn="ফোন নাম্বার (Phone)" data-en="Phone">Phone</label>
+            <input type="tel" id="regPhone" class="auth-input" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" data-bn="পাসওয়ার্ড (Password min 6)" data-en="Password (min 6)">Password (min 6)</label>
+            <input type="password" id="regPass" class="auth-input" placeholder="Enter password" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" data-bn="কনফার্ম পাসওয়ার্ড (Confirm Password)" data-en="Confirm Password">Confirm Password</label>
+            <input type="password" id="regConfirm" class="auth-input" placeholder="Confirm password" />
+          </div>
+          <button type="button" id="btnRegister" class="auth-btn">Register</button>
+          <div class="auth-switch">
+            <span data-bn="আগে থেকেই অ্যাকাউন্ট আছে?" data-en="Already have an account?">Already have an account?</span>
+            <button type="button" id="goLoginBtn">Login</button>
+          </div>
+        </div>
+
+        <!-- লগইন ফর্ম -->
+        <div id="loginForm" style="display: none;">
+          <div class="auth-field">
+            <label class="auth-label" data-bn="ফোন নাম্বার (Phone Number)" data-en="Phone Number">Phone Number</label>
+            <input type="tel" id="logPhone" class="auth-input" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" data-bn="পাসওয়ার্ড (Password)" data-en="Password">Password</label>
+            <input type="password" id="logPass" class="auth-input" placeholder="Enter password" />
+          </div>
+          <button type="button" id="btnLogin" class="auth-btn">Login</button>
+          <div class="auth-switch">
+            <span data-bn="অ্যাকাউন্ট নেই?" data-en="Don't have an account?">Don't have an account?</span>
+            <button type="button" id="goRegisterBtn">Register</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- মূল হেডার -->
+    <header id="appHeader" class="top-bar" style="display: none;">
+      <button type="button" class="icon-sq" id="menuDrawerBtn">☰</button>
+      <div class="header-brand">E-WALLET</div>
+      <div class="header-right">
+        <div class="lang-switch dark-mode">
+          <button type="button" class="lang-opt active" data-lang="bn">বাং</button>
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="icon-sq" id="adminToggleBtn" title="অ্যাডমিন প্যানেল">⚙</button>
+        <div class="avatar-circle" id="headerAvatar">S</div>
+      </div>
+    </header>
+
+    <!-- ২. ড্যাশবোর্ড / হোম পেজ -->
+    <section id="pageHome" class="page">
+      <div class="balance-card">
+        <div class="balance-top">
+          <div>
+            <div class="bal-lbl" data-bn="মোট উত্তোলনযোগ্য ব্যালেন্স" data-en="TOTAL WITHDRAWABLE BALANCE">TOTAL WITHDRAWABLE BALANCE</div>
+            <div class="bal-num">৳ <span id="homeBalance">0.00</span></div>
+          </div>
+          <button type="button" class="plus-box" id="plusDepositBtn">+</button>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-item" id="dashDepositBtn">
+            <div class="quick-ico ico-dep">⊕</div>
+            <span data-bn="ডিপোজিট" data-en="Deposit">Deposit</span>
+          </button>
+          <button type="button" class="quick-item" id="dashWithdrawBtn">
+            <div class="quick-ico ico-wd">↓</div>
+            <span data-bn="উইথড্র" data-en="Withdraw">Withdraw</span>
+          </button>
+          <button type="button" class="quick-item" id="dashGatewayBtn">
+            <div class="quick-ico ico-gw">💳</div>
+            <span data-bn="গেটওয়ে" data-en="Gateway">Gateway</span>
+          </button>
+          <button type="button" class="quick-item" id="dashUserBtn">
+            <div class="quick-ico ico-usr">👤</div>
+            <span data-bn="ইউজার" data-en="User">User</span>
+          </button>
+          <button type="button" class="quick-item" id="dash1xBtn">
+            <div class="quick-ico ico-1x">1X</div>
+            <span>1X</span>
+          </button>
+        </div>
+
+        <div class="quick-grid" style="grid-template-columns: repeat(5, 1fr);">
+          <button type="button" class="quick-item" id="dashCkBtn">
+            <div class="quick-ico ico-ck">CK444</div>
+            <span>CK444</span>
+          </button>
+          <button type="button" class="quick-item" id="dashReferBtn">
+            <div class="quick-ico ico-ref">🔗</div>
+            <span data-bn="রেফার" data-en="Refer">Refer</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-2x2">
+        <div class="stat-box">
+          <small data-bn="মোট ডিপোজিট" data-en="Total Deposit">Total Deposit</small>
+          <strong class="c-green">৳<span id="statDeposit">0.00</span></strong>
+        </div>
+        <div class="stat-box">
+          <small data-bn="মোট উইথড্র" data-en="Total Withdraw">Total Withdraw</small>
+          <strong class="c-rose">৳<span id="statWithdraw">0.00</span></strong>
+        </div>
+        <div class="stat-box">
+          <small data-bn="আজকের কমিশন" data-en="Today Commission">Today Commission</small>
+          <strong class="c-purple">৳<span id="statTodayComm">0.00</span></strong>
+        </div>
+        <div class="stat-box">
+          <small data-bn="মোট কমিশন" data-en="Total Commission">Total Commission</small>
+          <strong class="c-cyan">৳<span id="statTotalComm">0.00</span></strong>
+        </div>
+      </div>
+
+      <div class="sec-row">
+        <h3 data-bn="সাম্প্রতিক লেনদেন" data-en="Recent Transactions">Recent Transactions</h3>
+        <button type="button" class="link-cyan" id="viewAllTxBtn" data-bn="সব দেখুন" data-en="View All">View All</button>
+      </div>
+      <div id="recentTxContainer"></div>
+    </section>
+
+    <!-- গেটওয়ে সিস্টেম পেজ (২টি নাম্বার: ১টি পার্সোনাল, ১টি এজেন্ট) -->
+    <section id="pageGateway" class="page">
+      <button type="button" class="back-pill" id="gwBackBtn">← ড্যাশবোর্ড</button>
+      <h2 style="font-size: 20px; margin-bottom: 12px;" data-bn="💳 গেটওয়ে নাম্বার সেটিংস" data-en="💳 Gateway Numbers">💳 গেটওয়ে নাম্বার সেটিংস</h2>
+
+      <div class="notice-amber" data-bn="⚠️ নোটিশ: আপনারা নাম্বারটি বারবার পর্যবেক্ষণ করুন এবং নির্ভুলভাবে নাম্বারটি সেট করুন। কেননা প্রতিটি সাইট থেকে আপনার এই নাম্বারেই পেমেন্ট ও ডিপোজিট পেমেন্টগুলো আসবে। বিকাশ, নগদ ও রকেট—এই তিনটির মধ্যে আপনি সর্বোচ্চ ২টি অ্যাকাউন্ট (১টি পার্সোনাল নাম্বার এবং ১টি এজেন্ট নাম্বার) ব্যবহার করতে পারবেন এবং চাইলে যেকোনো ১টি নাম্বারও সেট করতে পারবেন।" data-en="⚠️ Notice: Please check your numbers carefully and set them accurately. Payments and deposit payouts from every site will come to these numbers. Among bKash, Nagad, and Rocket, you can use up to 2 accounts (1 Personal number and 1 Agent number), or save just 1 number if you prefer.">
+        ⚠️ নোটিশ: আপনারা নাম্বারটি বারবার পর্যবেক্ষণ করুন এবং নির্ভুলভাবে নাম্বারটি সেট করুন। কেননা প্রতিটি সাইট থেকে আপনার এই নাম্বারেই পেমেন্ট ও ডিপোজিট পেমেন্টগুলো আসবে। বিকাশ, নগদ ও রকেট—এই তিনটির মধ্যে আপনি সর্বোচ্চ ২টি অ্যাকাউন্ট (১টি পার্সোনাল নাম্বার এবং ১টি এজেন্ট নাম্বার) ব্যবহার করতে পারবেন এবং চাইলে যেকোনো ১টি নাম্বারও সেট করতে পারবেন।
+      </div>
+
+      <div id="gwMsg" class="msg-box"></div>
+
+      <div class="dark-form-card">
+        <div style="font-size: 14px; font-weight: 700; color: var(--gold-2); margin-bottom: 10px;" data-bn="১. পার্সোনাল নাম্বার (Personal Account)" data-en="1. Personal Number">১. পার্সোনাল নাম্বার (Personal Account)</div>
+        <div class="d-group">
+          <label class="d-label" data-bn="মেথড নির্বাচন করুন (বিকাশ / নগদ / রকেট)" data-en="Select Method (bKash / Nagad / Rocket)">মেথড নির্বাচন করুন (বিকাশ / নগদ / রকেট)</label>
+          <select id="gwPersonalMethod" class="d-select">
+            <option value="bKash">বিকাশ (bKash)</option>
+            <option value="Nagad">নগদ (Nagad)</option>
+            <option value="Rocket">রকেট (Rocket)</option>
+          </select>
+        </div>
+        <div class="d-group">
+          <label class="d-label" data-bn="পার্সোনাল নাম্বার (ঐচ্ছিক)" data-en="Personal Number (Optional)">পার্সোনাল নাম্বার (ঐচ্ছিক)</label>
+          <input type="tel" id="gwPersonalNumber" class="d-input" placeholder="01XXXXXXXXX" />
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;" />
+
+        <div style="font-size: 14px; font-weight: 700; color: var(--cyan-1); margin-bottom: 10px;" data-bn="২. এজেন্ট নাম্বার (Agent Account)" data-en="2. Agent Number">২. এজেন্ট নাম্বার (Agent Account)</div>
+        <div class="d-group">
+          <label class="d-label" data-bn="মেথড নির্বাচন করুন (বিকাশ / নগদ / রকেট)" data-en="Select Method (bKash / Nagad / Rocket)">মেথড নির্বাচন করুন (বিকাশ / নগদ / রকেট)</label>
+          <select id="gwAgentMethod" class="d-select">
+            <option value="Nagad">নগদ (Nagad)</option>
+            <option value="bKash">বিকাশ (bKash)</option>
+            <option value="Rocket">রকেট (Rocket)</option>
+          </select>
+        </div>
+        <div class="d-group">
+          <label class="d-label" data-bn="এজেন্ট নাম্বার (ঐচ্ছিক)" data-en="Agent Number (Optional)">এজেন্ট নাম্বার (ঐচ্ছিক)</label>
+          <input type="tel" id="gwAgentNumber" class="d-input" placeholder="01XXXXXXXXX" />
+        </div>
+
+        <button type="button" id="btnSaveGateway" class="btn-cyan" data-bn="গেটওয়ে নাম্বার সংরক্ষণ করুন" data-en="Save Gateway Numbers">গেটওয়ে নাম্বার সংরক্ষণ করুন</button>
+      </div>
+
+      <div id="gwSavedSummary" class="dark-form-card"></div>
+    </section>
+
+    <!-- রেফার পেজ -->
+    <section id="pageRefer" class="page">
+      <button type="button" class="back-pill" id="referBackBtn">← ড্যাশবোর্ড</button>
+      <h2 style="font-size: 20px; margin-bottom: 14px;" data-bn="🔗 রেফার ও আমন্ত্রণ" data-en="🔗 Refer & Earn">🔗 রেফার ও আমন্ত্রণ</h2>
+
+      <div id="referMsg" class="msg-box"></div>
+
+      <div class="dark-form-card">
+        <div class="notice-cyan" id="playerReferNoteText">
+          আপনি প্রতি একজন ব্যক্তিকে আমন্ত্রণ জানান এবং আট পার্সেন্ট কমিশন উপভোগ করুন। এবং ইওয়ালেটের সমস্ত সুবিধা এবং সার্ভিস উপভোগ করুন।
+        </div>
+
+        <div style="background: #0c1220; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 13px; color: var(--muted);">মোট রেফারকৃত ব্যক্তি:</span>
+          <strong style="font-size: 16px; color: var(--gold-2);"><span id="playerReferredCount">0</span> জন</strong>
+        </div>
+
+        <div class="d-group">
+          <label class="d-label" data-bn="আপনার কাস্টমাইজ রেফার লিংক (ক্লিক করলেই কপি হবে)" data-en="Your Customized Referral Link (Click to Copy)">আপনার কাস্টমাইজ রেফার লিংক (ক্লিক করলেই কপি হবে)</label>
+          <input type="text" id="customReferLinkInput" class="d-input" readonly style="cursor: pointer; color: var(--gold-2); font-weight: 700;" />
+        </div>
+
+        <button type="button" id="btnCopyReferLink" class="btn-cyan" data-bn="রেফার লিংক কপি করুন" data-en="Copy Referral Link">রেফার লিংক কপি করুন</button>
+      </div>
+    </section>
+
+    <!-- অ্যাডমিন প্যানেল (কাজ বাটনের বদলে ইউজার বাটন ও রেফার ব্যবস্থাপনা) -->
+    <section id="pageAdmin" class="page">
+      <button type="button" class="back-pill" id="adminBackBtn">← ড্যাশবোর্ড</button>
+      <h2 style="font-size: 20px; margin-bottom: 12px;">🛠 অ্যাডমিন প্যানেল</h2>
+
+      <div id="adminMsg" class="msg-box"></div>
+
+      <div class="admin-tab-row">
+        <button type="button" class="admin-tab-btn active" id="adminTabUserBtn">👤 ইউজার</button>
+        <button type="button" class="admin-tab-btn" id="adminTabReferBtn">🔗 রেফার</button>
+      </div>
+
+      <!-- অ্যাডমিন -> ইউজার সেকশন -->
+      <div id="adminUserPanel" class="dark-form-card">
+        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--gold-2);">ইউজার ও এজেন্ট সারসংক্ষেপ</h3>
+        <div class="stats-2x2" style="margin-bottom: 12px;">
+          <div class="stat-box">
+            <small>মোট নিবন্ধিত ইউজার</small>
+            <strong class="c-cyan" id="adminTotalUsersCount">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>বর্তমানে কর্মরত এজেন্ট</small>
+            <strong class="c-green" id="adminActiveAgentsCount">285 জন</strong>
+          </div>
+        </div>
+        <div class="notice-cyan" style="margin-bottom: 0;">
+          বর্তমানে আমাদের এই সাইটে মোট <strong>২৮৫ জন এজেন্ট</strong> কাজ করতেছে এবং সিস্টেমে মোট <strong id="adminTotalUsersInline">0</strong> জন ইউজার রয়েছে।
+        </div>
+      </div>
+
+      <!-- অ্যাডমিন -> রেফার সেকশন -->
+      <div id="adminReferPanel" class="dark-form-card" style="display: none;">
+        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--gold-2);">রেফার তথ্য ও নোট পরিবর্তন</h3>
+
+        <div class="tx-card" style="margin-bottom: 14px;">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">মোট কতজন লোককে রেফার করা হলো</div>
+            <div style="font-size: 12px; color: var(--muted);">সিস্টেমে রেফার লিংক ব্যবহার করে যুক্ত হওয়া মোট সংখ্যা</div>
+          </div>
+          <strong style="font-size: 18px; color: var(--cyan-1);"><span id="adminTotalReferredPeople">0</span> জন</strong>
+        </div>
+
+        <div class="d-group">
+          <label class="d-label">রেফার নোট (৮% কমিশন ও কীভাবে কমিশন পাবে)</label>
+          <textarea id="adminReferNoteInput" class="d-textarea"></textarea>
+        </div>
+
+        <button type="button" id="btnSaveAdminReferNote" class="btn-cyan">রেফার নোট সংরক্ষণ করুন</button>
+      </div>
+    </section>
+
+    <!-- ৩. ওয়ালেট ট্রানজেকশন পেজ -->
+    <section id="pageWallet" class="page">
+      <button type="button" class="back-pill" id="walletBackBtn">← Dashboard</button>
+      <h2 style="font-size: 20px; margin-bottom: 14px;">👛 <span data-bn="ওয়ালেট ট্রানজেকশন" data-en="Wallet Transactions">Wallet Transactions</span></h2>
+      <div id="walletTxContainer"></div>
+    </section>
+
+    <!-- ৪. প্রোফাইল / অ্যাকাউন্ট পেজ -->
+    <section id="pageAccount" class="page">
+      <div id="profileMsg" class="msg-box"></div>
+      <div class="profile-hero">
+        <div class="profile-big-av" id="profBigAvatar">S</div>
+        <div>
+          <div style="font-size: 18px; font-weight: 800;" id="profHeroName">User</div>
+          <div style="font-size: 13px; color: var(--muted);" id="profHeroEmail">-</div>
+          <div class="badge-row">
+            <span class="b-active">ACTIVE</span>
+            <span class="b-silver">SILVER</span>
+          </div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 700;">
+            KYC: <span id="profKycText">NOT_SUBMITTED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dark-form-card">
+        <div class="d-group">
+          <label class="d-label" data-bn="পূর্ণ নাম (Full Name)" data-en="Full Name">Full Name</label>
+          <input type="text" id="profNameInput" class="d-input" />
+        </div>
+        <div class="d-group">
+          <label class="d-label" data-bn="ইমেইল ঠিকানা (Email Address)" data-en="Email Address">Email Address</label>
+          <input type="email" id="profEmailInput" class="d-input" disabled />
+        </div>
+        <div class="d-group">
+          <label class="d-label" data-bn="ফোন নাম্বার (Phone Number)" data-en="Phone Number">Phone Number</label>
+          <input type="text" id="profPhoneInput" class="d-input" />
+        </div>
+        <div class="d-group">
+          <label class="d-label" data-bn="নতুন পাসওয়ার্ড (ঐচ্ছিক)" data-en="New Password (optional)">New Password (optional)</label>
+          <input type="password" id="profPassInput" class="d-input" placeholder="Leave empty to keep current password" />
+        </div>
+        <button type="button" id="btnUpdateProfile" class="btn-cyan" data-bn="প্রোফাইল আপডেট করুন" data-en="Update Profile">Update Profile</button>
+      </div>
+
+      <button type="button" id="btnSignOut" class="btn-red" data-bn="লগআউট" data-en="Logout">Logout</button>
+    </section>
+
+    <!-- ৫. ডিপোজিট পেজ -->
+    <section id="pageDeposit" class="page">
+      <button type="button" class="back-pill" id="depBackBtn">&lt; ব্যাক</button>
+      <h2 style="font-size: 20px; margin-bottom: 16px;">জমা দিন (Deposit)</h2>
+
+      <div id="depMsg" class="msg-box"></div>
+
+      <div id="depStep1">
+        <div class="sec-row">
+          <h3>● পেমেন্ট মেথড নির্বাচন করুন</h3>
+        </div>
+        <div class="method-grid" id="depMethodGrid">
+          <div class="m-card selected" data-method="Bkash">
+            <div class="m-badge m-bkash">bKash</div>
+            <div style="font-weight: 700; font-size: 14px;">Bkash</div>
+          </div>
+          <div class="m-card" data-method="NAGAD">
+            <div class="m-badge m-nagad">নগদ</div>
+            <div style="font-weight: 700; font-size: 14px;">NAGAD</div>
+          </div>
+          <div class="m-card" data-method="Rocket">
+            <div class="m-badge m-rocket">রকেট</div>
+            <div style="font-weight: 700; font-size: 14px;">Rocket</div>
+          </div>
+        </div>
+
+        <div class="sec-row">
+          <h3>● জমার পরিমাণ</h3>
+        </div>
+        <div class="amt-presets">
+          <button type="button" class="preset-btn" data-amt="1000">1000</button>
+          <button type="button" class="preset-btn" data-amt="1200">1,200</button>
+          <button type="button" class="preset-btn" data-amt="3000">3,000</button>
+          <button type="button" class="preset-btn" data-amt="5000">5,000</button>
+          <button type="button" class="preset-btn" data-amt="10000">10,000</button>
+        </div>
+
+        <div class="d-group">
+          <input type="number" id="depAmountInput" class="d-input" placeholder="৳  1000 - 25,000" />
+        </div>
+
+        <button type="button" id="btnDepNext" class="btn-cyan">পরবর্তী →</button>
+      </div>
+
+      <div id="depStep2" style="display: none;">
+        <div class="dark-form-card">
+          <div style="font-size: 13px; color: var(--muted);">নির্বাচিত মেথড ও পরিমাণ</div>
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-2); margin: 4px 0 12px;">
+            <span id="confirmDepMethod">Bkash</span> — ৳ <span id="confirmDepAmount">0</span>
+          </div>
+
+          <div style="font-size: 13px; color: var(--muted);">
+            পেমেন্ট ধরন: <strong style="color: #34d399;" id="confirmPayType">Send Money</strong>
+          </div>
+          <div style="font-size: 20px; font-weight: 800; color: var(--gold-2); margin: 6px 0 8px;" id="confirmPayNumber">
+            01700000000
+          </div>
+          <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 14px;">
+            পেমেন্ট মেথডসমূহ: বিকাশ (Bkash), নগদ (NAGAD), রকেট (Rocket)
+          </div>
+
+          <div class="d-group">
+            <label class="d-label">আপনার সেন্ডার নাম্বার</label>
+            <input type="text" id="depSenderInput" class="d-input" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="d-group">
+            <label class="d-label">ট্রানজেকশন আইডি (TrxID)</label>
+            <input type="text" id="depTrxInput" class="d-input" placeholder="Enter TrxID" />
+          </div>
+
+          <button type="button" id="btnConfirmDeposit" class="btn-cyan">ডিপোজিট কনফার্ম করুন</button>
+          <button type="button" id="btnDepBackStep1" class="back-pill" style="margin-top: 10px; width: 100%; justify-content: center;">
+            ← মেথড পরিবর্তন করুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ৬. উইথড্র পেজ -->
+    <section id="pageWithdraw" class="page">
+      <div class="wd-card">
+        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 12px;">📤 Withdraw Money</h2>
+
+        <div class="wd-bal-box">
+          <span style="color: #374151;">Total Withdrawble:</span>
+          <span style="color: #4f46e5; font-size: 20px; font-family: 'Plus Jakarta Sans', sans-serif;">
+            ৳ <span id="wdAvailBal">0.00</span>
+          </span>
+        </div>
+
+        <div class="wd-warn" id="wdLimitWarning">⚠️ সর্বনিম্ন উত্তোলনের পরিমাণ ৫,০০০ টাকা</div>
+        <div id="wdMsg" class="msg-box"></div>
+
+        <label class="auth-label">Withdrawal Method</label>
+        <select id="wdMethodSelect" class="wd-input">
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Rocket">Rocket</option>
+        </select>
+
+        <label class="auth-label">Account Number / Pay ID</label>
+        <input type="text" id="wdAccountInput" class="wd-input" placeholder="Enter account number or Pay ID" />
+
+        <label class="auth-label">Amount (৳)</label>
+        <input type="number" id="wdAmountInput" class="wd-input" placeholder="Enter amount" />
+
+        <label class="auth-label">Login Password</label>
+        <input type="password" id="wdPasswordInput" class="wd-input" placeholder="Enter your login password" />
+
+        <button type="button" id="btnWithdrawNow" class="btn-red">Withdraw Now</button>
+      </div>
+    </section>
+
+    <!-- ভিআইপি পেজ -->
+    <section id="pageVip" class="page">
+      <div class="dark-form-card">
+        <h2 style="font-size: 19px; margin-bottom: 8px;">★ VIP Status</h2>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
+          Current Tier: <strong style="color: var(--gold-2);">SILVER</strong> • Min Withdraw: <strong style="color: var(--gold-2);">৳ <span id="vipMinWd">5,000</span></strong>
+        </p>
+        <div class="tx-card">
+          <div>
+            <strong>Silver Member</strong>
+            <div style="font-size: 12px; color: var(--muted);">Standard Wallet Access</div>
+          </div>
+          <span class="b-active">ACTIVE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- নিচের নেভিগেশন বার -->
+    <nav id="bottomBar" class="bottom-bar">
+      <button type="button" class="b-nav active" data-page="pageHome">
+        <span class="i">🏠</span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="b-nav" data-page="pageVip">
+        <span class="i">☆</span>
+        <span>VIP</span>
+      </button>
+      <button type="button" class="b-nav" data-page="pageWallet">
+        <span class="i">⊞</span>
+        <span>Wallet</span>
+      </button>
+      <button type="button" class="b-nav" data-page="pageAccount">
+        <span class="i">👤</span>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      push,
+      update,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXbPPfDtD0KZm91yd9x9Ux10Tf8IxYzD4",
+      authDomain: "e-wallet-a522d.firebaseapp.com",
+      databaseURL: "https://e-wallet-a522d-default-rtdb.firebaseio.com",
+      projectId: "e-wallet-a522d",
+      storageBucket: "e-wallet-a522d.firebasestorage.app",
+      messagingSenderId: "739517925550",
+      appId: "1:739517925550:web:1ae3c8ed47381fe351c53f"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const CK444_REFERRAL_URL = "https://www.ck444.ai/m/index.html";
+
+    const DEFAULT_REFER_NOTE =
+      "আপনি প্রতি একজন ব্যক্তিকে আমন্ত্রণ জানান এবং আট পার্সেন্ট কমিশন উপভোগ করুন। আপনার রেফার লিংক দিয়ে যুক্ত হওয়া সদস্যের কার্যক্রমের ওপর আট পার্সেন্ট কমিশন পাবেন এবং ইওয়ালেটের সমস্ত সুবিধা ও সার্ভিস উপভোগ করুন।";
+    const ACTIVE_AGENTS_COUNT = 285;
+
+    let currentLang = "bn";
+    let activeUser = null;
+    let selectedDepMethod = "Bkash";
+    let paymentCfg = {
+      Bkash: { number: "01700000000", type: "Send Money" },
+      NAGAD: { number: "01800000000", type: "Send Money" },
+      Rocket: { number: "01900000000", type: "Send Money" }
+    };
+    let limitsCfg = {
+      minDeposit: 1000,
+      maxDeposit: 25000,
+      minWithdraw: 5000,
+      maxWithdraw: 100000
+    };
+    let depositsList = [];
+    let withdrawsList = [];
+    let allUsersMap = {};
+    let gatewayCfg = {
+      personalMethod: "bKash",
+      personalNumber: "",
+      agentMethod: "Nagad",
+      agentNumber: ""
+    };
+    let referSettings = {
+      note: DEFAULT_REFER_NOTE,
+      totalReferred: 0
+    };
+
+    const normPhone = (p) => (p || "").replace(/\s+/g, "").replace(/[^0-9+]/g, "");
+
+    function showMsg(id, text, type = "err") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `msg-box ${type}`;
+      el.textContent = text;
+    }
+
+    function clearMsg(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "msg-box";
+      el.textContent = "";
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-opt").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+      document.querySelectorAll("[data-bn][data-en]").forEach((el) => {
+        el.textContent = el.getAttribute(lang === "bn" ? "data-bn" : "data-en");
+      });
+    }
+
+    document.querySelectorAll(".lang-opt").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+    });
+
+    function deviceSessionKey() {
+      const raw = `${navigator.userAgent || "web"}_${screen.width}x${screen.height}`;
+      let h = 0;
+      for (let i = 0; i < raw.length; i++) {
+        h = (h << 5) - h + raw.charCodeAt(i);
+        h |= 0;
+      }
+      return "sess_" + Math.abs(h);
+    }
+
+    async function writeSession(phone) {
+      await set(ref(db, `sessions/${deviceSessionKey()}`), {
+        phone,
+        expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000
+      });
+    }
+
+    function getRefFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return normPhone(params.get("ref") || "");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    // Auth View Switchers
+    document.getElementById("goLoginBtn").addEventListener("click", () => {
+      clearMsg("authMsg");
+      document.getElementById("registerForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+      document.getElementById("authCardTitle").textContent = "Login";
+      const sub = document.getElementById("authCardSub");
+      sub.setAttribute("data-bn", "নাম্বার ও পাসওয়ার্ড দিয়ে লগইন করুন");
+      sub.setAttribute("data-en", "Sign in with phone & password");
+      sub.textContent = sub.getAttribute(currentLang === "bn" ? "data-bn" : "data-en");
+    });
+
+    document.getElementById("goRegisterBtn").addEventListener("click", () => {
+      clearMsg("authMsg");
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("registerForm").style.display = "block";
+      document.getElementById("authCardTitle").textContent = "Register";
+      const sub = document.getElementById("authCardSub");
+      sub.setAttribute("data-bn", "নতুন অ্যাকাউন্ট তৈরি করুন");
+      sub.setAttribute("data-en", "Create a new account");
+      sub.textContent = sub.getAttribute(currentLang === "bn" ? "data-bn" : "data-en");
+    });
+
+    // REGISTER
+    document.getElementById("btnRegister").addEventListener("click", async () => {
+      clearMsg("authMsg");
+      const fullName = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const phone = normPhone(document.getElementById("regPhone").value);
+      const password = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regConfirm").value;
+
+      if (!fullName || !email || !phone || !password || !confirm) {
+        return showMsg("authMsg", currentLang === "bn" ? "সবগুলো ঘর পূরণ করুন।" : "Please fill all fields.");
+      }
+      if (password.length < 6) {
+        return showMsg("authMsg", currentLang === "bn" ? "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।" : "Password must be at least 6 characters.");
+      }
+      if (password !== confirm) {
+        return showMsg("authMsg", currentLang === "bn" ? "পাসওয়ার্ড এবং কনফার্ম পাসওয়ার্ড মিলছে না।" : "Passwords do not match.");
+      }
+
+      const btn = document.getElementById("btnRegister");
+      btn.disabled = true;
+      try {
+        const uRef = ref(db, `users/${phone}`);
+        const snap = await get(uRef);
+        if (snap.exists()) {
+          return showMsg("authMsg", currentLang === "bn" ? "এই ফোন নাম্বার দিয়ে আগেই অ্যাকাউন্ট আছে।" : "Phone number already registered.");
+        }
+
+        const referrerPhone = getRefFromUrl();
+        await set(uRef, {
+          name: fullName,
+          email,
+          phone,
+          password,
+          referredBy: referrerPhone || "",
+          referralCount: 0,
+          balance: 0,
+          totalDeposit: 0,
+          totalWithdraw: 0,
+          todayCommission: 0,
+          totalCommission: 0,
+          kycStatus: "NOT_SUBMITTED",
+          createdAt: Date.now()
+        });
+
+        const nextTotalRef = Number(referSettings.totalReferred || 0) + 1;
+        await update(ref(db, "settings/referral"), { totalReferred: nextTotalRef });
+
+        if (referrerPhone && referrerPhone !== phone) {
+          const refUserSnap = await get(ref(db, `users/${referrerPhone}`));
+          if (refUserSnap.exists()) {
+            const refUserData = refUserSnap.val();
+            await update(ref(db, `users/${referrerPhone}`), {
+              referralCount: Number(refUserData.referralCount || 0) + 1
+            });
+          }
+        }
+
+        await writeSession(phone);
+        startPlayerApp(phone);
+      } catch (e) {
+        showMsg("authMsg", e.message || "Database error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // LOGIN
+    document.getElementById("btnLogin").addEventListener("click", async () => {
+      clearMsg("authMsg");
+      const phone = normPhone(document.getElementById("logPhone").value);
+      const password = document.getElementById("logPass").value;
+
+      if (!phone || !password) {
+        return showMsg("authMsg", currentLang === "bn" ? "ফোন নাম্বার এবং পাসওয়ার্ড দিন।" : "Enter phone number and password.");
+      }
+
+      const btn = document.getElementById("btnLogin");
+      btn.disabled = true;
+      try {
+        const snap = await get(ref(db, `users/${phone}`));
+        if (!snap.exists()) {
+          return showMsg("authMsg", currentLang === "bn" ? "অ্যাকাউন্ট পাওয়া যায়নি।" : "Account not found.");
+        }
+        const u = snap.val();
+        if (u.password !== password) {
+          return showMsg("authMsg", currentLang === "bn" ? "পাসওয়ার্ড সঠিক নয়।" : "Incorrect password.");
+        }
+
+        await writeSession(phone);
+        startPlayerApp(phone);
+      } catch (e) {
+        showMsg("authMsg", e.message || "Login failed");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Live Settings Listeners
+    onValue(ref(db, "settings/payment_numbers"), (snap) => {
+      if (snap.exists()) {
+        const val = snap.val();
+        ["Bkash", "NAGAD", "Rocket"].forEach((m) => {
+          if (typeof val[m] === "string") {
+            paymentCfg[m] = { number: val[m], type: "Send Money" };
+          } else if (val[m] && typeof val[m] === "object") {
+            paymentCfg[m] = {
+              number: val[m].number || "",
+              type: val[m].type || "Send Money"
+            };
+          }
+        });
+      }
+      updateDepositStep2Info();
+    });
+
+    onValue(ref(db, "settings/limits"), (snap) => {
+      if (snap.exists()) {
+        const l = snap.val();
+        limitsCfg = {
+          minDeposit: Number(l.minDeposit ?? 1000),
+          maxDeposit: Number(l.maxDeposit ?? 25000),
+          minWithdraw: Number(l.minWithdraw ?? 5000),
+          maxWithdraw: Number(l.maxWithdraw ?? 100000)
+        };
+      }
+      applyLimitsToUI();
+    });
+
+    onValue(ref(db, "settings/referral"), (snap) => {
+      if (snap.exists()) {
+        const r = snap.val();
+        referSettings = {
+          note: r.note || DEFAULT_REFER_NOTE,
+          totalReferred: Number(r.totalReferred || 0)
+        };
+      }
+      renderReferUI();
+    });
+
+    onValue(ref(db, "users"), (snap) => {
+      allUsersMap = snap.exists() ? snap.val() : {};
+      renderAdminStats();
+    });
+
+    function applyLimitsToUI() {
+      document.getElementById("depAmountInput").placeholder = `৳  ${limitsCfg.minDeposit} - ${limitsCfg.maxDeposit.toLocaleString()}`;
+      document.getElementById("wdLimitWarning").textContent =
+        `⚠️ সর্বনিম্ন উত্তোলনের পরিমাণ ${limitsCfg.minWithdraw.toLocaleString()} টাকা (সর্বোচ্চ ${limitsCfg.maxWithdraw.toLocaleString()} টাকা)`;
+      document.getElementById("wdAmountInput").placeholder = `Enter amount (Min ${limitsCfg.minWithdraw})`;
+      document.getElementById("vipMinWd").textContent = limitsCfg.minWithdraw.toLocaleString();
+    }
+
+    function startPlayerApp(phone) {
+      document.getElementById("authView").style.display = "none";
+      document.getElementById("appHeader").style.display = "flex";
+      document.getElementById("bottomBar").classList.add("show");
+      openPage("pageHome");
+
+      onValue(ref(db, `users/${phone}`), (snap) => {
+        if (!snap.exists()) return;
+        activeUser = snap.val();
+        renderDashboardAndProfile();
+      });
+
+      onValue(ref(db, "deposit_requests"), (snap) => {
+        const arr = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const v = child.val();
+            if (v.phone === phone) arr.push({ id: child.key, kind: "Deposit", ...v });
+          });
+        }
+        depositsList = arr;
+        renderTransactions();
+      });
+
+      onValue(ref(db, "withdraw_requests"), (snap) => {
+        const arr = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const v = child.val();
+            if (v.phone === phone) arr.push({ id: child.key, kind: "Withdraw", ...v });
+          });
+        }
+        withdrawsList = arr;
+        renderTransactions();
+      });
+    }
+
+    function renderGatewayUI() {
+      document.getElementById("gwPersonalMethod").value = gatewayCfg.personalMethod || "bKash";
+      document.getElementById("gwPersonalNumber").value = gatewayCfg.personalNumber || "";
+      document.getElementById("gwAgentMethod").value = gatewayCfg.agentMethod || "Nagad";
+      document.getElementById("gwAgentNumber").value = gatewayCfg.agentNumber || "";
+
+      const summaryBox = document.getElementById("gwSavedSummary");
+      if (!summaryBox) return;
+      const pNum = gatewayCfg.personalNumber || "সেট করা হয়নি";
+      const aNum = gatewayCfg.agentNumber || "সেট করা হয়নি";
+      summaryBox.innerHTML = `
+        <div style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">বর্তমান সংরক্ষিত গেটওয়ে নাম্বার (সর্বোচ্চ ২টি, ১টিও সেট করা যাবে)</div>
+        <div class="tx-card" style="margin-bottom: 8px;">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">পার্সোনাল (${gatewayCfg.personalMethod || "bKash"})</div>
+            <div style="font-size: 12px; color: var(--gold-2);">${pNum}</div>
+          </div>
+          <span class="b-active">PERSONAL</span>
+        </div>
+        <div class="tx-card" style="margin-bottom: 0;">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">এজেন্ট (${gatewayCfg.agentMethod || "Nagad"})</div>
+            <div style="font-size: 12px; color: var(--cyan-1);">${aNum}</div>
+          </div>
+          <span class="b-silver">AGENT</span>
+        </div>
+      `;
+    }
+
+    function getCustomizedReferLink() {
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const refCode = activeUser && activeUser.phone ? encodeURIComponent(activeUser.phone) : "guest";
+      return `${baseUrl}?ref=${refCode}`;
+    }
+
+    function renderReferUI() {
+      const noteEl = document.getElementById("playerReferNoteText");
+      if (noteEl) noteEl.textContent = referSettings.note || DEFAULT_REFER_NOTE;
+
+      const adminNoteInput = document.getElementById("adminReferNoteInput");
+      if (adminNoteInput && document.activeElement !== adminNoteInput) {
+        adminNoteInput.value = referSettings.note || DEFAULT_REFER_NOTE;
+      }
+
+      const userRefCount = activeUser ? Number(activeUser.referralCount || 0) : 0;
+      const pCountEl = document.getElementById("playerReferredCount");
+      if (pCountEl) pCountEl.textContent = String(userRefCount);
+
+      const totalRefEl = document.getElementById("adminTotalReferredPeople");
+      if (totalRefEl) totalRefEl.textContent = String(Number(referSettings.totalReferred || 0));
+
+      const input = document.getElementById("customReferLinkInput");
+      if (input) input.value = getCustomizedReferLink();
+    }
+
+    function renderAdminStats() {
+      const totalUsers = Object.keys(allUsersMap || {}).length;
+      const uEl = document.getElementById("adminTotalUsersCount");
+      const uInline = document.getElementById("adminTotalUsersInline");
+      const aEl = document.getElementById("adminActiveAgentsCount");
+      if (uEl) uEl.textContent = String(totalUsers);
+      if (uInline) uInline.textContent = String(totalUsers);
+      if (aEl) aEl.textContent = `${ACTIVE_AGENTS_COUNT} জন`;
+    }
+
+    function renderDashboardAndProfile() {
+      if (!activeUser) return;
+      if (activeUser.gateway) {
+        gatewayCfg = { ...gatewayCfg, ...activeUser.gateway };
+      }
+      renderGatewayUI();
+      renderReferUI();
+
+      const initial = (activeUser.name || "U").trim().charAt(0).toUpperCase();
+      document.getElementById("headerAvatar").textContent = initial;
+      document.getElementById("profBigAvatar").textContent = initial;
+
+      document.getElementById("homeBalance").textContent = Number(activeUser.balance || 0).toFixed(2);
+      document.getElementById("wdAvailBal").textContent = Number(activeUser.balance || 0).toFixed(2);
+      document.getElementById("statDeposit").textContent = Number(activeUser.totalDeposit || 0).toFixed(2);
+      document.getElementById("statWithdraw").textContent = Number(activeUser.totalWithdraw || 0).toFixed(2);
+      document.getElementById("statTodayComm").textContent = Number(activeUser.todayCommission || 0).toFixed(2);
+      document.getElementById("statTotalComm").textContent = Number(activeUser.totalCommission || 0).toFixed(2);
+
+      document.getElementById("profHeroName").textContent = activeUser.name || "";
+      document.getElementById("profHeroEmail").textContent = activeUser.email || "";
+      document.getElementById("profKycText").textContent = activeUser.kycStatus || "NOT_SUBMITTED";
+
+      document.getElementById("profNameInput").value = activeUser.name || "";
+      document.getElementById("profEmailInput").value = activeUser.email || "";
+      document.getElementById("profPhoneInput").value = activeUser.phone || "";
+    }
+
+    function renderTransactions() {
+      const all = [...depositsList, ...withdrawsList].sort(
+        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+      );
+
+      const html = !all.length
+        ? `<div class="empty-card">📄<br/>কোনো ট্রানজেকশন রেকর্ড পাওয়া যায়নি।</div>`
+        : all
+            .map((tx) => {
+              const st = (tx.status || "pending").toLowerCase();
+              const cls = st === "approved" ? "p-approved" : st === "rejected" ? "p-rejected" : "p-pending";
+              const sign = tx.kind === "Deposit" ? "+" : "-";
+              const col = tx.kind === "Deposit" ? "#34d399" : "#fb7185";
+              return `
+                <div class="tx-card">
+                  <div>
+                    <div style="font-weight: 700; font-size: 14px;">${tx.kind} (${tx.method || ""})</div>
+                    <div style="font-size: 11px; color: var(--muted);">${tx.account || tx.sender || ""} • ${
+                tx.createdAt ? new Date(tx.createdAt).toLocaleString() : ""
+              }</div>
+                  </div>
+                  <div style="text-align: right;">
+                    <div style="font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; color: ${col};">
+                      ${sign}৳${Number(tx.amount || 0).toFixed(2)}
+                    </div>
+                    <span class="pill ${cls}">${st}</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+      document.getElementById("recentTxContainer").innerHTML = html;
+      document.getElementById("walletTxContainer").innerHTML = html;
+    }
+
+    // Navigation
+    function openPage(pageId) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.querySelectorAll(".b-nav").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-page") === pageId);
+      });
+    }
+
+    document.querySelectorAll(".b-nav").forEach((btn) => {
+      btn.addEventListener("click", () => openPage(btn.getAttribute("data-page")));
+    });
+
+    document.getElementById("headerAvatar").addEventListener("click", () => openPage("pageAccount"));
+    document.getElementById("menuDrawerBtn").addEventListener("click", () => openPage("pageAccount"));
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+      clearMsg("adminMsg");
+      renderAdminStats();
+      renderReferUI();
+      openPage("pageAdmin");
+    });
+    document.getElementById("adminBackBtn").addEventListener("click", () => openPage("pageHome"));
+    document.getElementById("walletBackBtn").addEventListener("click", () => openPage("pageHome"));
+    document.getElementById("gwBackBtn").addEventListener("click", () => openPage("pageHome"));
+    document.getElementById("referBackBtn").addEventListener("click", () => openPage("pageHome"));
+    document.getElementById("viewAllTxBtn").addEventListener("click", () => openPage("pageWallet"));
+    document.getElementById("plusDepositBtn").addEventListener("click", () => {
+      resetDepositStep1();
+      openPage("pageDeposit");
+    });
+    document.getElementById("dashDepositBtn").addEventListener("click", () => {
+      resetDepositStep1();
+      openPage("pageDeposit");
+    });
+    document.getElementById("dashWithdrawBtn").addEventListener("click", () => {
+      clearMsg("wdMsg");
+      openPage("pageWithdraw");
+    });
+    document.getElementById("dashGatewayBtn").addEventListener("click", () => {
+      clearMsg("gwMsg");
+      renderGatewayUI();
+      openPage("pageGateway");
+    });
+    document.getElementById("dashUserBtn").addEventListener("click", () => {
+      clearMsg("profileMsg");
+      openPage("pageAccount");
+    });
+    document.getElementById("dashReferBtn").addEventListener("click", () => {
+      clearMsg("referMsg");
+      renderReferUI();
+      openPage("pageRefer");
+    });
+    document.getElementById("dash1xBtn").addEventListener("click", () => openPage("pageVip"));
+
+    // CK444 বাটন: লিংক কপি + নতুন ব্রাউজারে ওপেন (৮% কমিশন)
+    document.getElementById("dashCkBtn").addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(CK444_REFERRAL_URL);
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = CK444_REFERRAL_URL;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+        }
+      } catch (e) {}
+
+      const win = window.open(CK444_REFERRAL_URL, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = CK444_REFERRAL_URL;
+      }
+    });
+
+    document.getElementById("depBackBtn").addEventListener("click", () => openPage("pageHome"));
+
+    // Admin Tabs (ইউজার ও রেফার)
+    document.getElementById("adminTabUserBtn").addEventListener("click", () => {
+      clearMsg("adminMsg");
+      document.getElementById("adminTabUserBtn").classList.add("active");
+      document.getElementById("adminTabReferBtn").classList.remove("active");
+      document.getElementById("adminUserPanel").style.display = "block";
+      document.getElementById("adminReferPanel").style.display = "none";
+      renderAdminStats();
+    });
+
+    document.getElementById("adminTabReferBtn").addEventListener("click", () => {
+      clearMsg("adminMsg");
+      document.getElementById("adminTabReferBtn").classList.add("active");
+      document.getElementById("adminTabUserBtn").classList.remove("active");
+      document.getElementById("adminReferPanel").style.display = "block";
+      document.getElementById("adminUserPanel").style.display = "none";
+      renderReferUI();
+    });
+
+    // Save Admin Refer Note
+    document.getElementById("btnSaveAdminReferNote").addEventListener("click", async () => {
+      clearMsg("adminMsg");
+      const updatedNote = document.getElementById("adminReferNoteInput").value.trim();
+      if (!updatedNote) {
+        return showMsg("adminMsg", "রেফার নোট খালি রাখা যাবে না।");
+      }
+      try {
+        await update(ref(db, "settings/referral"), {
+          note: updatedNote,
+          updatedAt: Date.now()
+        });
+        referSettings.note = updatedNote;
+        renderReferUI();
+        showMsg("adminMsg", "রেফার নোট সফলভাবে সংরক্ষণ ও আপডেট করা হয়েছে!", "ok");
+      } catch (e) {
+        showMsg("adminMsg", e.message);
+      }
+    });
+
+    // Deposit Flow
+    function resetDepositStep1() {
+      clearMsg("depMsg");
+      document.getElementById("depStep1").style.display = "block";
+      document.getElementById("depStep2").style.display = "none";
+    }
+
+    function updateDepositStep2Info() {
+      const cfg = paymentCfg[selectedDepMethod] || { number: "", type: "Send Money" };
+      document.getElementById("confirmPayNumber").textContent =
+        cfg.number || "এই মেথডের নাম্বার বর্তমানে অ্যাডমিন দ্বারা বন্ধ আছে";
+      document.getElementById("confirmPayType").textContent = cfg.type || "Send Money";
+    }
+
+    document.querySelectorAll("#depMethodGrid .m-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#depMethodGrid .m-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedDepMethod = card.getAttribute("data-method");
+        updateDepositStep2Info();
+      });
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("depAmountInput").value = btn.getAttribute("data-amt");
+      });
+    });
+
+    document.getElementById("btnDepNext").addEventListener("click", () => {
+      clearMsg("depMsg");
+      const amt = Number(document.getElementById("depAmountInput").value);
+      if (!amt || amt < limitsCfg.minDeposit || amt > limitsCfg.maxDeposit) {
+        return showMsg(
+          "depMsg",
+          `ডিপোজিট পরিমাণ ${limitsCfg.minDeposit} থেকে ${limitsCfg.maxDeposit} টাকার মধ্যে হতে হবে।`
+        );
+      }
+      document.getElementById("confirmDepMethod").textContent = selectedDepMethod;
+      document.getElementById("confirmDepAmount").textContent = amt;
+      updateDepositStep2Info();
+      document.getElementById("depStep1").style.display = "none";
+      document.getElementById("depStep2").style.display = "block";
+    });
+
+    document.getElementById("btnDepBackStep1").addEventListener("click", resetDepositStep1);
+
+    document.getElementById("btnConfirmDeposit").addEventListener("click", async () => {
+      if (!activeUser) return;
+      clearMsg("depMsg");
+      const amount = Number(document.getElementById("depAmountInput").value);
+      const sender = document.getElementById("depSenderInput").value.trim();
+      const trxId = document.getElementById("depTrxInput").value.trim();
+      const cfg = paymentCfg[selectedDepMethod] || { number: "", type: "Send Money" };
+
+      if (!amount || !sender || !trxId) {
+        return showMsg("depMsg", "সেন্ডার নাম্বার এবং TrxID দিন।");
+      }
+
+      try {
+        await push(ref(db, "deposit_requests"), {
+          phone: activeUser.phone,
+          userName: activeUser.name,
+          method: selectedDepMethod,
+          paymentType: cfg.type,
+          payToNumber: cfg.number,
+          amount,
+          sender,
+          trxId,
+          status: "pending",
+          createdAt: Date.now()
+        });
+
+        document.getElementById("depAmountInput").value = "";
+        document.getElementById("depSenderInput").value = "";
+        document.getElementById("depTrxInput").value = "";
+        showMsg("depMsg", "ডিপোজিট রিকোয়েস্ট পেন্ডিং অবস্থায় জমা হয়েছে!", "ok");
+        setTimeout(() => {
+          resetDepositStep1();
+          openPage("pageWallet");
+        }, 800);
+      } catch (e) {
+        showMsg("depMsg", e.message);
+      }
+    });
+
+    // Withdraw Flow
+    document.getElementById("btnWithdrawNow").addEventListener("click", async () => {
+      if (!activeUser) return;
+      clearMsg("wdMsg");
+      const method = document.getElementById("wdMethodSelect").value;
+      const account = document.getElementById("wdAccountInput").value.trim();
+      const amount = Number(document.getElementById("wdAmountInput").value);
+      const pass = document.getElementById("wdPasswordInput").value;
+
+      if (!account || !amount || !pass) {
+        return showMsg("wdMsg", "নাম্বার, পরিমাণ এবং লগইন পাসওয়ার্ড দিন।");
+      }
+      if (amount < limitsCfg.minWithdraw || amount > limitsCfg.maxWithdraw) {
+        return showMsg(
+          "wdMsg",
+          `উইথড্র পরিমাণ ${limitsCfg.minWithdraw} থেকে ${limitsCfg.maxWithdraw} টাকার মধ্যে হতে হবে।`
+        );
+      }
+      if (amount > Number(activeUser.balance || 0)) {
+        return showMsg("wdMsg", "পর্যাপ্ত ব্যালেন্স নেই।");
+      }
+      if (pass !== activeUser.password) {
+        return showMsg("wdMsg", "লগইন পাসওয়ার্ড সঠিক নয়।");
+      }
+
+      try {
+        await push(ref(db, "withdraw_requests"), {
+          phone: activeUser.phone,
+          userName: activeUser.name,
+          method,
+          account,
+          amount,
+          status: "pending",
+          createdAt: Date.now()
+        });
+
+        document.getElementById("wdAccountInput").value = "";
+        document.getElementById("wdAmountInput").value = "";
+        document.getElementById("wdPasswordInput").value = "";
+        showMsg("wdMsg", "উইথড্র রিকোয়েস্ট পেন্ডিং এ চলে গেছে!", "ok");
+        setTimeout(() => openPage("pageWallet"), 800);
+      } catch (e) {
+        showMsg("wdMsg", e.message);
+      }
+    });
+
+    // Gateway Number Settings (১টি নাম্বার দিলেও হবে, ২টি দিলেও হবে)
+    document.getElementById("btnSaveGateway").addEventListener("click", async () => {
+      if (!activeUser) return;
+      clearMsg("gwMsg");
+      const personalMethod = document.getElementById("gwPersonalMethod").value;
+      const personalNumber = normPhone(document.getElementById("gwPersonalNumber").value);
+      const agentMethod = document.getElementById("gwAgentMethod").value;
+      const agentNumber = normPhone(document.getElementById("gwAgentNumber").value);
+
+      if (!personalNumber && !agentNumber) {
+        return showMsg("gwMsg", "অন্তত ১টি নাম্বার (পার্সোনাল অথবা এজেন্ট) দিন।");
+      }
+      if (personalNumber && agentNumber && personalNumber === agentNumber) {
+        return showMsg("gwMsg", "পার্সোনাল নাম্বার এবং এজেন্ট নাম্বার আলাদা হতে হবে।");
+      }
+
+      const nextGateway = {
+        personalMethod,
+        personalNumber,
+        agentMethod,
+        agentNumber,
+        updatedAt: Date.now()
+      };
+
+      try {
+        await update(ref(db, `users/${activeUser.phone}`), { gateway: nextGateway });
+        gatewayCfg = nextGateway;
+        renderGatewayUI();
+        showMsg("gwMsg", "গেটওয়ে নাম্বার সফলভাবে সংরক্ষণ করা হয়েছে!", "ok");
+      } catch (e) {
+        showMsg("gwMsg", e.message);
+      }
+    });
+
+    // Refer Link Click & Copy
+    async function copyReferralLinkNow() {
+      const link = getCustomizedReferLink();
+      const input = document.getElementById("customReferLinkInput");
+      if (input) input.value = link;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(link);
+        } else if (input) {
+          input.select();
+          document.execCommand("copy");
+        }
+        showMsg("referMsg", "ওয়েবসাইটের রেফার লিংক কপি হয়েছে! এখন আপনি বন্ধুদের আমন্ত্রণ জানাতে পারেন।", "ok");
+      } catch (e) {
+        if (input) {
+          input.select();
+          document.execCommand("copy");
+        }
+        showMsg("referMsg", "রেফার লিংক কপি হয়েছে!", "ok");
+      }
+    }
+
+    document.getElementById("customReferLinkInput").addEventListener("click", copyReferralLinkNow);
+    document.getElementById("btnCopyReferLink").addEventListener("click", copyReferralLinkNow);
+
+    // Update Profile
+    document.getElementById("btnUpdateProfile").addEventListener("click", async () => {
+      if (!activeUser) return;
+      clearMsg("profileMsg");
+      const name = document.getElementById("profNameInput").value.trim();
+      const phone = normPhone(document.getElementById("profPhoneInput").value);
+      const newPass = document.getElementById("profPassInput").value;
+
+      if (!name || !phone) {
+        return showMsg("profileMsg", "নাম ও ফোন নাম্বার দিন।");
+      }
+      if (newPass && newPass.length < 6) {
+        return showMsg("profileMsg", "নতুন পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।");
+      }
+
+      const patch = { name, phone };
+      if (newPass) patch.password = newPass;
+
+      try {
+        await update(ref(db, `users/${activeUser.phone}`), patch);
+        document.getElementById("profPassInput").value = "";
+        showMsg("profileMsg", "প্রোফাইল আপডেট হয়েছে।", "ok");
+      } catch (e) {
+        showMsg("profileMsg", e.message);
+      }
+    });
+
+    // Logout
+    document.getElementById("btnSignOut").addEventListener("click", async () => {
+      try {
+        await set(ref(db, `sessions/${deviceSessionKey()}`), null);
+      } catch (e) {}
+      activeUser = null;
+      document.getElementById("appHeader").style.display = "none";
+      document.getElementById("bottomBar").classList.remove("show");
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById("authView").style.display = "flex";
+    });
+
+    // Auto-check 30-day session
+    (async function autoLogin() {
+      try {
+        const snap = await get(ref(db, `sessions/${deviceSessionKey()}`));
+        if (snap.exists()) {
+          const s = snap.val();
+          if (s.phone && s.expiresAt > Date.now()) {
+            startPlayerApp(s.phone);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+              </html>
