@@ -378,6 +378,7 @@
       color: var(--text);
       cursor: pointer;
       font-family: inherit;
+      position: relative;
     }
 
     .quick-ico {
@@ -398,6 +399,25 @@
     .ico-1x { background: linear-gradient(135deg, #38bdf8, #2563eb); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; }
     .ico-ck { background: linear-gradient(135deg, #22d3ee, #1d4ed8); font-size: 11px; font-weight: 800; }
     .ico-ref { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .ico-req { background: linear-gradient(135deg, #10b981, #047857); font-size: 18px; }
+
+    .req-badge-dot {
+      position: absolute;
+      top: -4px;
+      right: 4px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
     .quick-item span {
       font-size: 11px;
@@ -479,6 +499,83 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .req-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .req-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .req-time-box {
+      background: rgba(12, 18, 32, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .req-source-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan-1);
+      margin-left: 6px;
+    }
+
+    .req-source-tag.auto {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+    }
+
+    .req-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-approve {
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-reject {
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .pill {
@@ -754,19 +851,19 @@
 
     .admin-tab-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
 
     .admin-tab-btn {
-      padding: 10px;
+      padding: 10px 6px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       font-family: inherit;
     }
@@ -943,6 +1040,11 @@
             <div class="quick-ico ico-ref">🔗</div>
             <span data-bn="রেফার" data-en="Refer">Refer</span>
           </button>
+          <button type="button" class="quick-item" id="dashYourRequestBtn">
+            <div class="quick-ico ico-req">📩</div>
+            <span class="req-badge-dot" id="homePendingReqBadge" style="display: none;">0</span>
+            <span data-bn="Your Request" data-en="Your Request">Your Request</span>
+          </button>
         </div>
       </div>
 
@@ -970,6 +1072,27 @@
         <button type="button" class="link-cyan" id="viewAllTxBtn" data-bn="সব দেখুন" data-en="View All">View All</button>
       </div>
       <div id="recentTxContainer"></div>
+    </section>
+
+    <!-- প্লেয়ার রিকোয়েস্ট পেজ (Your Request) -->
+    <section id="pageYourRequest" class="page">
+      <button type="button" class="back-pill" id="yourReqBackBtn">← ড্যাশবোর্ড</button>
+      <h2 style="font-size: 20px; margin-bottom: 10px;" data-bn="📩 Your Request" data-en="📩 Your Request">📩 Your Request</h2>
+
+      <div class="notice-amber" data-bn="⚠️ অবশ্যই প্লেয়ার এর রিকোয়েস্ট অনুযায়ী ব্যলেন্স ট্রান্সফার করবেন" data-en="⚠️ Please make sure to transfer the balance according to the player's request.">
+        ⚠️ অবশ্যই প্লেয়ার এর রিকোয়েস্ট অনুযায়ী ব্যলেন্স ট্রান্সফার করবেন
+      </div>
+
+      <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-size: 12px; color: var(--muted);">বর্তমান ব্যালেন্স</div>
+          <div style="font-size: 11px; color: var(--cyan-1); margin-top: 2px;" id="autoCycleStatusText">অটো-রিকোয়েস্ট সিস্টেম সক্রিয়</div>
+        </div>
+        <strong style="font-size: 16px; color: var(--gold-2); font-family: 'Plus Jakarta Sans', sans-serif;">৳ <span id="yourReqAvailBal">0.00</span></strong>
+      </div>
+
+      <div id="yourReqMsg" class="msg-box"></div>
+      <div id="yourRequestsContainer"></div>
     </section>
 
     <!-- গেটওয়ে সিস্টেম পেজ (২টি নাম্বার: ১টি পার্সোনাল, ১টি এজেন্ট) -->
@@ -1046,7 +1169,7 @@
       </div>
     </section>
 
-    <!-- অ্যাডমিন প্যানেল (কাজ বাটনের বদলে ইউজার বাটন ও রেফার ব্যবস্থাপনা) -->
+    <!-- অ্যাডমিন প্যানেল -->
     <section id="pageAdmin" class="page">
       <button type="button" class="back-pill" id="adminBackBtn">← ড্যাশবোর্ড</button>
       <h2 style="font-size: 20px; margin-bottom: 12px;">🛠 অ্যাডমিন প্যানেল</h2>
@@ -1056,6 +1179,7 @@
       <div class="admin-tab-row">
         <button type="button" class="admin-tab-btn active" id="adminTabUserBtn">👤 ইউজার</button>
         <button type="button" class="admin-tab-btn" id="adminTabReferBtn">🔗 রেফার</button>
+        <button type="button" class="admin-tab-btn" id="adminTabReqBtn">📩 রিকোয়েস্ট</button>
       </div>
 
       <!-- অ্যাডমিন -> ইউজার সেকশন -->
@@ -1094,6 +1218,33 @@
         </div>
 
         <button type="button" id="btnSaveAdminReferNote" class="btn-cyan">রেফার নোট সংরক্ষণ করুন</button>
+      </div>
+
+      <!-- অ্যাডমিন -> Your Request এ মেসেজ/রিকোয়েস্ট পাঠানোর সেকশন -->
+      <div id="adminReqPanel" class="dark-form-card" style="display: none;">
+        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--gold-2);">প্লেয়ারের Your Request এ মেসেজ পাঠান</h3>
+
+        <div class="d-group">
+          <label class="d-label">প্রাপক প্লেয়ার নির্বাচন করুন (ফোন নাম্বার)</label>
+          <select id="adminTargetPlayerSelect" class="d-select"></select>
+        </div>
+
+        <div class="d-group">
+          <label class="d-label">রিকোয়েস্ট / মেসেজ শিরোনাম</label>
+          <input type="text" id="adminReqTitleInput" class="d-input" placeholder="যেমন: পেমেন্ট / বোনাস রিকোয়েস্ট" />
+        </div>
+
+        <div class="d-group">
+          <label class="d-label">পরিমাণ (৳)</label>
+          <input type="number" id="adminReqAmountInput" class="d-input" placeholder="0" min="0" />
+        </div>
+
+        <div class="d-group">
+          <label class="d-label">মেসেজ / বিস্তারিত নোট</label>
+          <textarea id="adminReqNoteInput" class="d-textarea" placeholder="প্লেয়ারের Your Request এ যে মেসেজ দেখাতে চান তা লিখুন..."></textarea>
+        </div>
+
+        <button type="button" id="btnSendAdminPlayerRequest" class="btn-cyan">Your Request এ মেসেজ পাঠান</button>
       </div>
     </section>
 
@@ -1327,6 +1478,30 @@
       "আপনি প্রতি একজন ব্যক্তিকে আমন্ত্রণ জানান এবং আট পার্সেন্ট কমিশন উপভোগ করুন। আপনার রেফার লিংক দিয়ে যুক্ত হওয়া সদস্যের কার্যক্রমের ওপর আট পার্সেন্ট কমিশন পাবেন এবং ইওয়ালেটের সমস্ত সুবিধা ও সার্ভিস উপভোগ করুন।";
     const ACTIVE_AGENTS_COUNT = 285;
 
+    // অটোমেটিক রিকোয়েস্ট/মেসেজ টেমপ্লেট (ঘণ্টায় ২-৩টি বা ২-৩ ঘণ্টা পর পর)
+    const AUTO_REQUEST_TEMPLATES = [
+      {
+        title: "পার্টনার সেটেলমেন্ট রিকোয়েস্ট",
+        amount: 250,
+        note: "অটোমেটিক সিস্টেম রিকোয়েস্ট: নির্ধারিত সেটেলমেন্ট ও সার্ভিস চার্জ রিকোয়েস্ট এসেছে।"
+      },
+      {
+        title: "এজেন্ট গেটওয়ে ভেরিফিকেশন মেসেজ",
+        amount: 150,
+        note: "অটোমেটিক মেসেজ: গেটওয়ে সক্রিয় রাখতে নিয়মিত রিকোয়েস্ট যাচাই করুন।"
+      },
+      {
+        title: "কমিশন ও বোনাস অ্যাডজাস্টমেন্ট রিকোয়েস্ট",
+        amount: 300,
+        note: "অটোমেটিক রিকোয়েস্ট: রেফার ও লেনদেন পুল থেকে নতুন রিকোয়েস্ট যুক্ত হয়েছে।"
+      },
+      {
+        title: "সিস্টেম সিঙ্ক নোটিফিকেশন",
+        amount: 100,
+        note: "অটোমেটিক মেসেজ: আপনার অ্যাকাউন্টের রিকোয়েস্ট কিউ আপডেট করা হয়েছে।"
+      }
+    ];
+
     let currentLang = "bn";
     let activeUser = null;
     let selectedDepMethod = "Bkash";
@@ -1343,6 +1518,7 @@
     };
     let depositsList = [];
     let withdrawsList = [];
+    let incomingRequestsList = [];
     let allUsersMap = {};
     let gatewayCfg = {
       personalMethod: "bKash",
@@ -1355,7 +1531,26 @@
       totalReferred: 0
     };
 
+    let autoSchedulerTimer = null;
+    let unsubPlayerRequests = null;
+
     const normPhone = (p) => (p || "").replace(/\s+/g, "").replace(/[^0-9+]/g, "");
+
+    function formatDateTimeBn(ts) {
+      const d = new Date(Number(ts || Date.now()));
+      const dateStr = d.toLocaleDateString("bn-BD", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+      const timeStr = d.toLocaleTimeString("bn-BD", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      return { dateStr, timeStr };
+    }
 
     function showMsg(id, text, type = "err") {
       const el = document.getElementById(id);
@@ -1532,7 +1727,7 @@
       }
     });
 
-    // Live Settings Listeners
+    // Live Settings Listeners (Firebase কানেকশন ঠিক রাখা)
     onValue(ref(db, "settings/payment_numbers"), (snap) => {
       if (snap.exists()) {
         const val = snap.val();
@@ -1577,7 +1772,31 @@
     onValue(ref(db, "users"), (snap) => {
       allUsersMap = snap.exists() ? snap.val() : {};
       renderAdminStats();
+      populateAdminPlayerSelect();
     });
+
+    function populateAdminPlayerSelect() {
+      const sel = document.getElementById("adminTargetPlayerSelect");
+      if (!sel) return;
+      const prev = sel.value;
+      const phones = Object.keys(allUsersMap || {});
+      if (!phones.length) {
+        sel.innerHTML = `<option value="">কোনো ইউজার নেই</option>`;
+        return;
+      }
+      sel.innerHTML = phones
+        .map((ph) => {
+          const u = allUsersMap[ph] || {};
+          const label = `${u.name || "User"} (${ph})`;
+          return `<option value="${ph}">${label}</option>`;
+        })
+        .join("");
+      if (prev && phones.includes(prev)) {
+        sel.value = prev;
+      } else if (activeUser && phones.includes(activeUser.phone)) {
+        sel.value = activeUser.phone;
+      }
+    }
 
     function applyLimitsToUI() {
       document.getElementById("depAmountInput").placeholder = `৳  ${limitsCfg.minDeposit} - ${limitsCfg.maxDeposit.toLocaleString()}`;
@@ -1587,16 +1806,72 @@
       document.getElementById("vipMinWd").textContent = limitsCfg.minWithdraw.toLocaleString();
     }
 
+    // অটোমেটিক রিকোয়েস্ট/মেসেজ জেনারেটর (ঘণ্টায় ২-৩টি বা ২-৩ ঘণ্টা পর পর)
+    async function pushAutoRequestForUser(phone, count = 1) {
+      if (!phone) return;
+      for (let i = 0; i < count; i++) {
+        const tpl = AUTO_REQUEST_TEMPLATES[Math.floor(Math.random() * AUTO_REQUEST_TEMPLATES.length)];
+        const nowTs = Date.now() + i * 1000;
+        await push(ref(db, `player_requests/${phone}`), {
+          title: tpl.title,
+          type: "auto",
+          source: "AUTO_SYSTEM",
+          fromName: "Auto System",
+          fromPhone: "SYSTEM",
+          amount: tpl.amount,
+          note: tpl.note,
+          status: "pending",
+          createdAt: nowTs
+        });
+      }
+    }
+
+    function startAutoRequestScheduler(phone) {
+      if (autoSchedulerTimer) {
+        clearInterval(autoSchedulerTimer);
+        autoSchedulerTimer = null;
+      }
+
+      const statusEl = document.getElementById("autoCycleStatusText");
+      const now = Date.now();
+      const storageKey = `ewallet_auto_req_last_${phone}`;
+      const lastRun = Number(localStorage.getItem(storageKey) || 0);
+
+      // প্রথমবার বা ২ ঘণ্টা (7200000 ms) পার হলে ঘণ্টায় ২-৩টি করে রিকোয়েস্ট যুক্ত করবে
+      const twoHoursMs = 2 * 60 * 60 * 1000;
+      if (!lastRun || now - lastRun >= twoHoursMs) {
+        const initialBatch = Math.floor(Math.random() * 2) + 2; // ২ বা ৩টি
+        pushAutoRequestForUser(phone, initialBatch).catch(() => {});
+        localStorage.setItem(storageKey, String(now));
+      }
+
+      if (statusEl) {
+        statusEl.textContent = "অটো: ঘণ্টায় ২–৩টি ও প্রতি ২–৩ ঘণ্টা পর পর রিকোয়েস্ট আসে";
+      }
+
+      // প্রতি ১ ঘণ্টায় (3600000 ms) ২ বা ৩টি রিকোয়েস্ট পাঠাবে
+      autoSchedulerTimer = setInterval(() => {
+        if (!activeUser || activeUser.phone !== phone) return;
+        const batchSize = Math.floor(Math.random() * 2) + 2; // ঘণ্টায় ২-৩টি
+        pushAutoRequestForUser(phone, batchSize).catch(() => {});
+        localStorage.setItem(storageKey, String(Date.now()));
+      }, 60 * 60 * 1000);
+    }
+
     function startPlayerApp(phone) {
       document.getElementById("authView").style.display = "none";
       document.getElementById("appHeader").style.display = "flex";
       document.getElementById("bottomBar").classList.add("show");
       openPage("pageHome");
 
+      startAutoRequestScheduler(phone);
+
       onValue(ref(db, `users/${phone}`), (snap) => {
         if (!snap.exists()) return;
         activeUser = snap.val();
         renderDashboardAndProfile();
+        renderYourRequests();
+        populateAdminPlayerSelect();
       });
 
       onValue(ref(db, "deposit_requests"), (snap) => {
@@ -1622,6 +1897,156 @@
         withdrawsList = arr;
         renderTransactions();
       });
+
+      if (typeof unsubPlayerRequests === "function") {
+        unsubPlayerRequests();
+      }
+      unsubPlayerRequests = onValue(ref(db, `player_requests/${phone}`), (snap) => {
+        const arr = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            arr.push({ id: child.key, ...child.val() });
+          });
+        }
+        incomingRequestsList = arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderYourRequests();
+      });
+    }
+
+    function renderYourRequests() {
+      const balEl = document.getElementById("yourReqAvailBal");
+      const currentBal = activeUser ? Number(activeUser.balance || 0) : 0;
+      if (balEl) balEl.textContent = currentBal.toFixed(2);
+
+      const pendingCount = incomingRequestsList.filter(
+        (r) => (r.status || "pending").toLowerCase() === "pending"
+      ).length;
+      const badge = document.getElementById("homePendingReqBadge");
+      if (badge) {
+        if (pendingCount > 0) {
+          badge.style.display = "inline-flex";
+          badge.textContent = String(pendingCount);
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      const container = document.getElementById("yourRequestsContainer");
+      if (!container) return;
+
+      if (!incomingRequestsList.length) {
+        container.innerHTML = `<div class="empty-card">📩<br/>আপনার জন্য কোনো রিকোয়েস্ট বা মেসেজ জমা হয়নি।</div>`;
+        return;
+      }
+
+      container.innerHTML = incomingRequestsList
+        .map((req) => {
+          const st = (req.status || "pending").toLowerCase();
+          const cls = st === "approved" ? "p-approved" : st === "rejected" ? "p-rejected" : "p-pending";
+          const amt = Number(req.amount || 0);
+          const hasEnough = currentBal >= amt;
+          const isPending = st === "pending";
+          const isAuto = req.source === "AUTO_SYSTEM" || req.type === "auto";
+          const { dateStr, timeStr } = formatDateTimeBn(req.createdAt);
+
+          return `
+            <div class="req-card">
+              <div class="req-top">
+                <div>
+                  <div style="font-weight: 800; font-size: 15px;">
+                    ${req.title || req.type || "রিকোয়েস্ট"}
+                    <span class="req-source-tag ${isAuto ? "auto" : ""}">${isAuto ? "অটো রিকোয়েস্ট" : "অ্যাডমিন"}</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">
+                    প্রেরক: <strong style="color: #e2e8f0;">${req.fromName || req.fromPhone || "অ্যাডমিন"}</strong>
+                    ${req.fromPhone && req.fromPhone !== "SYSTEM" ? `(${req.fromPhone})` : ""}
+                  </div>
+                  ${req.note ? `<div style="font-size: 12px; color: #cbd5e1; margin-top: 6px; line-height: 1.45;">${req.note}</div>` : ""}
+                  <div class="req-time-box">
+                    <span>📅 তারিখ: <strong>${dateStr}</strong></span>
+                    <span>🕒 সময়: <strong>${timeStr}</strong></span>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-weight: 800; font-size: 17px; color: var(--gold-2); font-family: 'Plus Jakarta Sans', sans-serif;">
+                    ৳${amt.toFixed(2)}
+                  </div>
+                  <span class="pill ${cls}">${st}</span>
+                </div>
+              </div>
+              ${
+                isPending
+                  ? `
+                    <div style="font-size: 11px; margin-bottom: 6px; color: ${hasEnough ? "#34d399" : "#fb7185"}; font-weight: 700;">
+                      ${
+                        hasEnough
+                          ? "✓ অ্যাপ্রুভ করার জন্য পর্যাপ্ত ব্যালেন্স রয়েছে"
+                          : "✕ অ্যাপ্রুভ করতে পর্যাপ্ত ব্যালেন্স নেই"
+                      }
+                    </div>
+                    <div class="req-actions">
+                      <button type="button" class="btn-approve" data-req-id="${req.id}" data-act="approve">Approve</button>
+                      <button type="button" class="btn-reject" data-req-id="${req.id}" data-act="reject">Reject</button>
+                    </div>
+                  `
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll("[data-req-id][data-act]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const reqId = btn.getAttribute("data-req-id");
+          const act = btn.getAttribute("data-act");
+          handleIncomingRequestAction(reqId, act);
+        });
+      });
+    }
+
+    async function handleIncomingRequestAction(reqId, act) {
+      if (!activeUser || !reqId) return;
+      clearMsg("yourReqMsg");
+
+      const target = incomingRequestsList.find((r) => r.id === reqId);
+      if (!target || (target.status || "pending").toLowerCase() !== "pending") return;
+
+      const amt = Number(target.amount || 0);
+      const currentBal = Number(activeUser.balance || 0);
+
+      if (act === "approve") {
+        if (currentBal < amt) {
+          return showMsg(
+            "yourReqMsg",
+            `রিকোয়েস্ট অ্যাপ্রুভ করতে পর্যাপ্ত ব্যালেন্স নেই! প্রয়োজন ৳${amt.toFixed(2)}, আপনার ব্যালেন্স ৳${currentBal.toFixed(2)}।`
+          );
+        }
+
+        try {
+          const nextBal = currentBal - amt;
+          await update(ref(db, `users/${activeUser.phone}`), {
+            balance: nextBal
+          });
+          await update(ref(db, `player_requests/${activeUser.phone}/${reqId}`), {
+            status: "approved",
+            updatedAt: Date.now()
+          });
+          showMsg("yourReqMsg", `৳${amt.toFixed(2)} রিকোয়েস্ট সফলভাবে অ্যাপ্রুভ করা হয়েছে!`, "ok");
+        } catch (e) {
+          showMsg("yourReqMsg", e.message || "অ্যাপ্রুভ করতে সমস্যা হয়েছে।");
+        }
+      } else if (act === "reject") {
+        try {
+          await update(ref(db, `player_requests/${activeUser.phone}/${reqId}`), {
+            status: "rejected",
+            updatedAt: Date.now()
+          });
+          showMsg("yourReqMsg", "রিকোয়েস্ট রিজেক্ট করা হয়েছে।", "ok");
+        } catch (e) {
+          showMsg("yourReqMsg", e.message || "রিজেক্ট করতে সমস্যা হয়েছে।");
+        }
+      }
     }
 
     function renderGatewayUI() {
@@ -1772,12 +2197,14 @@
       clearMsg("adminMsg");
       renderAdminStats();
       renderReferUI();
+      populateAdminPlayerSelect();
       openPage("pageAdmin");
     });
     document.getElementById("adminBackBtn").addEventListener("click", () => openPage("pageHome"));
     document.getElementById("walletBackBtn").addEventListener("click", () => openPage("pageHome"));
     document.getElementById("gwBackBtn").addEventListener("click", () => openPage("pageHome"));
     document.getElementById("referBackBtn").addEventListener("click", () => openPage("pageHome"));
+    document.getElementById("yourReqBackBtn").addEventListener("click", () => openPage("pageHome"));
     document.getElementById("viewAllTxBtn").addEventListener("click", () => openPage("pageWallet"));
     document.getElementById("plusDepositBtn").addEventListener("click", () => {
       resetDepositStep1();
@@ -1805,9 +2232,14 @@
       renderReferUI();
       openPage("pageRefer");
     });
+    document.getElementById("dashYourRequestBtn").addEventListener("click", () => {
+      clearMsg("yourReqMsg");
+      renderYourRequests();
+      openPage("pageYourRequest");
+    });
     document.getElementById("dash1xBtn").addEventListener("click", () => openPage("pageVip"));
 
-    // CK444 বাটন: লিংক কপি + নতুন ব্রাউজারে ওপেন (৮% কমিশন)
+    // CK444 বাটন
     document.getElementById("dashCkBtn").addEventListener("click", async () => {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1830,23 +2262,67 @@
 
     document.getElementById("depBackBtn").addEventListener("click", () => openPage("pageHome"));
 
-    // Admin Tabs (ইউজার ও রেফার)
-    document.getElementById("adminTabUserBtn").addEventListener("click", () => {
+    // Admin Tabs (ইউজার, রেফার, রিকোয়েস্ট)
+    function setAdminTab(activeBtnId, activePanelId) {
       clearMsg("adminMsg");
-      document.getElementById("adminTabUserBtn").classList.add("active");
-      document.getElementById("adminTabReferBtn").classList.remove("active");
-      document.getElementById("adminUserPanel").style.display = "block";
-      document.getElementById("adminReferPanel").style.display = "none";
+      ["adminTabUserBtn", "adminTabReferBtn", "adminTabReqBtn"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", id === activeBtnId);
+      });
+      ["adminUserPanel", "adminReferPanel", "adminReqPanel"].forEach((id) => {
+        document.getElementById(id).style.display = id === activePanelId ? "block" : "none";
+      });
+    }
+
+    document.getElementById("adminTabUserBtn").addEventListener("click", () => {
+      setAdminTab("adminTabUserBtn", "adminUserPanel");
       renderAdminStats();
     });
 
     document.getElementById("adminTabReferBtn").addEventListener("click", () => {
-      clearMsg("adminMsg");
-      document.getElementById("adminTabReferBtn").classList.add("active");
-      document.getElementById("adminTabUserBtn").classList.remove("active");
-      document.getElementById("adminReferPanel").style.display = "block";
-      document.getElementById("adminUserPanel").style.display = "none";
+      setAdminTab("adminTabReferBtn", "adminReferPanel");
       renderReferUI();
+    });
+
+    document.getElementById("adminTabReqBtn").addEventListener("click", () => {
+      setAdminTab("adminTabReqBtn", "adminReqPanel");
+      populateAdminPlayerSelect();
+    });
+
+    // Admin -> Send Request / Message to Player's "Your Request"
+    document.getElementById("btnSendAdminPlayerRequest").addEventListener("click", async () => {
+      clearMsg("adminMsg");
+      const targetPhone = normPhone(document.getElementById("adminTargetPlayerSelect").value);
+      const title = document.getElementById("adminReqTitleInput").value.trim() || "অ্যাডমিন রিকোয়েস্ট / মেসেজ";
+      const amount = Number(document.getElementById("adminReqAmountInput").value || 0);
+      const note = document.getElementById("adminReqNoteInput").value.trim();
+
+      if (!targetPhone) {
+        return showMsg("adminMsg", "একজন প্রাপক প্লেয়ার নির্বাচন করুন।");
+      }
+      if (!note && amount <= 0) {
+        return showMsg("adminMsg", "মেসেজ/নোট অথবা পরিমাণ লিখুন।");
+      }
+
+      try {
+        await push(ref(db, `player_requests/${targetPhone}`), {
+          title,
+          type: "admin",
+          source: "ADMIN_PANEL",
+          fromName: "Admin Panel",
+          fromPhone: "ADMIN",
+          amount,
+          note: note || "অ্যাডমিন প্যানেল থেকে পাঠানো নতুন রিকোয়েস্ট।",
+          status: "pending",
+          createdAt: Date.now()
+        });
+
+        document.getElementById("adminReqTitleInput").value = "";
+        document.getElementById("adminReqAmountInput").value = "";
+        document.getElementById("adminReqNoteInput").value = "";
+        showMsg("adminMsg", `প্লেয়ার (${targetPhone}) এর Your Request এ মেসেজ ও রিকোয়েস্ট পাঠানো হয়েছে!`, "ok");
+      } catch (e) {
+        showMsg("adminMsg", e.message || "মেসেজ পাঠাতে সমস্যা হয়েছে।");
+      }
     });
 
     // Save Admin Refer Note
@@ -2003,7 +2479,7 @@
       }
     });
 
-    // Gateway Number Settings (১টি নাম্বার দিলেও হবে, ২টি দিলেও হবে)
+    // Gateway Number Settings
     document.getElementById("btnSaveGateway").addEventListener("click", async () => {
       if (!activeUser) return;
       clearMsg("gwMsg");
@@ -2091,6 +2567,10 @@
 
     // Logout
     document.getElementById("btnSignOut").addEventListener("click", async () => {
+      if (autoSchedulerTimer) {
+        clearInterval(autoSchedulerTimer);
+        autoSchedulerTimer = null;
+      }
       try {
         await set(ref(db, `sessions/${deviceSessionKey()}`), null);
       } catch (e) {}
@@ -2115,4 +2595,4 @@
     })();
   </script>
 </body>
-              </html>
+</html>
